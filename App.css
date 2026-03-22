@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --primary-bg: #f4ecd8;
+  --text-dark: #2c1e16;
+  --gold: #d4af37;
+  --red-banner: #b01c1c;
+  --track-yellow: #f9d71c;
+  --track-orange: #f28500;
+  --track-blue: #0077be;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Lora', serif;
+  background-color: var(--primary-bg);
+  color: var(--text-dark);
+}
+
+.game-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Minimal Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Background & Main Container */
+.game-container {
+  flex-grow: 1;
+  /* Combining the global skyline, Big Ben, Statue of Liberty, Mt Fuji, fireworks using a watercolor placeholder styling */
+  background: 
+    linear-gradient(rgba(244, 236, 216, 0.85), rgba(244, 236, 216, 0.9)),
+    url('https://images.unsplash.com/photo-1518398046578-8cca57782e17?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover fixed;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Vintage Header / Banner */
+.game-header {
+  margin: 2rem 0 4rem;
+  text-align: center;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--red-banner);
+  color: var(--gold);
+  padding: 1.5rem 4rem;
+  position: relative;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  border: 4px solid var(--gold);
+  border-radius: 8px;
+}
+
+.banner::before, .banner::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  width: 20px;
+  border-left: 2px dashed var(--gold);
+  border-right: 2px dashed var(--gold);
+}
+
+.banner::before { left: 10px; }
+.banner::after { right: 10px; }
+
+.banner-content {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  letter-spacing: 3px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  line-height: 1.2;
+}
+
+.gears {
+  font-size: 3rem;
+  margin: 0 20px;
+  animation: spin 10s linear infinite;
+  color: #a9a9a9;
+  text-shadow: 1px 1px 2px #000;
+}
+
+.left-gear { animation-direction: reverse; }
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Track Section & Wheat Fields */
+.board-section {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  border: 2px solid rgba(212, 175, 55, 0.5);
+  backdrop-filter: blur(5px);
+}
+
+.wheat-fields {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('data:image/svg+xml;utf8,<svg opacity="0.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 100 Q40 50 20 20 Q50 40 50 100 Q60 50 80 20 Q50 40 50 100" fill="none" stroke="%23d4af37" stroke-width="2"/></svg>') repeat;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 20px;
+}
+
+.track-container {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 15px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Winding path pseudo-elements */
+.track-container::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 10%; right: 10%;
+  height: 4px;
+  background: var(--gold);
+  z-index: -1;
+  opacity: 0.3;
+}
+
+.tile {
+  background: #fff;
+  border: 3px solid var(--text-dark);
+  border-radius: 50%;
+  aspect-ratio: 1/1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+
+.tile:hover {
+  transform: translateY(-5px);
+}
+
+/* Colorful winding path */
+.tile:nth-child(3n+1) { background-color: var(--track-yellow); }
+.tile:nth-child(3n+2) { background-color: var(--track-orange); color: white; }
+.tile:nth-child(3n) { background-color: var(--track-blue); color: white; }
+
+.tile-number {
+  font-size: 1.1rem;
+  font-family: 'Playfair Display', serif;
+}
+
+.tile-icon {
+  font-size: 1.5rem;
+  margin-top: 5px;
+}
+
+.players-on-tile {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  width: 100%;
+}
+
+.player-token {
+  font-size: 1.2rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+  border: 2px solid white;
+}
+
+/* Controls */
+.controls {
+  margin: 3rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.roll-btn {
+  background: var(--red-banner);
+  color: white;
+  border: none;
+  padding: 1rem 3rem;
+  font-size: 1.5rem;
+  font-family: 'Playfair Display', serif;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #7a1212, 0 10px 20px rgba(0,0,0,0.3);
+  transition: all 0.1s;
+}
+
+.roll-btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 #7a1212, 0 5px 10px rgba(0,0,0,0.3);
+}
+
+.current-turn {
+  font-size: 1.5rem;
+  font-weight: bold;
+  background: rgba(255,255,255,0.8);
+  padding: 0.5rem 2rem;
+  border-radius: 20px;
+}
+
+/* Legend */
+.legend-section {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 2px solid var(--gold);
+  width: 100%;
+  max-width: 800px;
+}
+
+.legend-section h3 {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  color: var(--red-banner);
+  margin-top: 0;
+  font-size: 1.8rem;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 1rem;
+}
+
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+}
+
+.legend-item .icon {
+  font-size: 1.5rem;
+  background: var(--primary-bg);
+  padding: 5px;
+  border-radius: 8px;
+  border: 1px solid var(--gold);
+}
