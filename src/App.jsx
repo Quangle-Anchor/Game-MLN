@@ -29,31 +29,327 @@ const SPECIAL_ICON = {
 };
 
 const PLAYERS_TEMPLATE = [
-  { id: 1, name: 'UK Horse', flag: '🇬🇧', piece: '🐎', color: '#1f4f9a', position: 1 },
-  { id: 2, name: 'USA Horse', flag: '🇺🇸', piece: '🐎', color: '#a63224', position: 1 },
-  { id: 3, name: 'Japan Horse', flag: '🇯🇵', piece: '🐎', color: '#1f1f1f', position: 1 },
-  { id: 4, name: 'Vietnam Horse', flag: '🇻🇳', piece: '🐎', color: '#b11f25', position: 1 },
+  { id: 1, name: 'Ngựa Anh', flag: '🇬🇧', piece: '🐎', color: '#1f4f9a', position: 1 },
+  { id: 2, name: 'Ngựa Mỹ', flag: '🇺🇸', piece: '🐎', color: '#a63224', position: 1 },
+  { id: 3, name: 'Ngựa Nhật', flag: '🇯🇵', piece: '🐎', color: '#1f1f1f', position: 1 },
+  { id: 4, name: 'Ngựa Việt Nam', flag: '🇻🇳', piece: '🐎', color: '#b11f25', position: 1 },
 ];
 
 const TRIVIA = [
   {
-    question: 'In which country did the Industrial Revolution begin?',
-    options: ['A. UK', 'B. France', 'C. USA', 'D. Germany'],
-    answer: 'A. UK',
+    question: 'Vì sao cách mạng công nghiệp là bước phát triển nhảy vọt về chất?',
+    options: [
+      'A. Vì tăng số lượng lao động',
+      'B. Vì thay đổi công cụ sản xuất đơn giản',
+      'C. Vì làm biến đổi toàn diện sản xuất và xã hội',
+      'D. Vì tăng diện tích sản xuất',
+    ],
+    answer: 'C. Vì làm biến đổi toàn diện sản xuất và xã hội',
   },
   {
-    question: 'Which invention is most associated with James Watt?',
-    options: ['A. Telegraph', 'B. Steam engine improvements', 'C. Light bulb', 'D. Cotton gin'],
-    answer: 'B. Steam engine improvements',
+    question: 'Điểm khác biệt chính của CNH hiện đại là gì?',
+    options: [
+      'A. Dựa vào lao động thủ công',
+      'B. Dựa vào công nghệ cao và số hóa',
+      'C. Dựa vào nông nghiệp',
+      'D. Dựa vào tài nguyên thiên nhiên',
+    ],
+    answer: 'B. Dựa vào công nghệ cao và số hóa',
   },
   {
-    question: 'Which industry was transformed early by mechanization?',
-    options: ['A. Textile', 'B. Aerospace', 'C. Software', 'D. Tourism'],
-    answer: 'A. Textile',
+    question: 'CNH là điều kiện để xây dựng CNXH vì:',
+    options: [
+      'A. Tăng dân số',
+      'B. Tạo cơ sở vật chất – kỹ thuật',
+      'C. Tăng xuất khẩu',
+      'D. Tăng tiêu dùng',
+    ],
+    answer: 'B. Tạo cơ sở vật chất – kỹ thuật',
+  },
+  {
+    question: 'CNH có thể tách rời HĐH không?',
+    options: [
+      'A. Có',
+      'B. Không',
+      'C. Chỉ trong nông nghiệp',
+      'D. Chỉ trong công nghiệp',
+    ],
+    answer: 'B. Không',
+  },
+  {
+    question: 'Vì sao CNH–HĐH mang tính “toàn diện”?',
+    options: [
+      'A. Chỉ liên quan công nghiệp',
+      'B. Chỉ liên quan nông nghiệp',
+      'C. Bao trùm mọi lĩnh vực kinh tế – xã hội',
+      'D. Chỉ liên quan xuất khẩu',
+    ],
+    answer: 'C. Bao trùm mọi lĩnh vực kinh tế – xã hội',
+  },
+  {
+    question: 'Yếu tố quan trọng nhất của CNH–HĐH là:',
+    options: [
+      'A. Dân số',
+      'B. Năng suất lao động',
+      'C. Diện tích đất',
+      'D. Khí hậu',
+    ],
+    answer: 'B. Năng suất lao động',
+  },
+  {
+    question: 'Công nghệ số đóng vai trò gì?',
+    options: [
+      'A. Không quan trọng',
+      'B. Là động lực chính',
+      'C. Chỉ hỗ trợ nhỏ',
+      'D. Chỉ dùng trong giải trí',
+    ],
+    answer: 'B. Là động lực chính',
+  },
+  {
+    question: 'CNH là quá trình chuyển đổi:',
+    options: [
+      'A. Từ nông nghiệp sang dịch vụ',
+      'B. Từ thủ công sang sản xuất hiện đại',
+      'C. Từ xuất khẩu sang nhập khẩu',
+      'D. Từ đô thị sang nông thôn',
+    ],
+    answer: 'B. Từ thủ công sang sản xuất hiện đại',
+  },
+  {
+    question: 'Lao động thủ công trong CNH:',
+    options: [
+      'A. Biến mất hoàn toàn',
+      'B. Giữ vai trò chính',
+      'C. Giảm vai trò',
+      'D. Không thay đổi',
+    ],
+    answer: 'C. Giảm vai trò',
+  },
+  {
+    question: 'Các nước đi sau rút ngắn CNH nhờ:',
+    options: [
+      'A. Tăng dân số',
+      'B. Sao chép lao động',
+      'C. Tiếp thu công nghệ',
+      'D. Giảm sản xuất',
+    ],
+    answer: 'C. Tiếp thu công nghệ',
+  },
+  {
+    question: 'Không CNH–HĐH sẽ dẫn đến:',
+    options: [
+      'A. Phát triển nhanh',
+      'B. Tụt hậu',
+      'C. Tăng xuất khẩu',
+      'D. Tăng việc làm',
+    ],
+    answer: 'B. Tụt hậu',
+  },
+  {
+    question: 'CNH–HĐH là tất yếu vì:',
+    options: [
+      'A. Ý muốn chính phủ',
+      'B. Xu hướng toàn cầu hóa',
+      'C. Do dân số tăng',
+      'D. Do khí hậu',
+    ],
+    answer: 'B. Xu hướng toàn cầu hóa',
+  },
+  {
+    question: 'CNH liên quan quốc phòng vì:',
+    options: [
+      'A. Tăng dân số',
+      'B. Kinh tế mạnh → quốc phòng mạnh',
+      'C. Tăng nhập khẩu',
+      'D. Giảm chi tiêu',
+    ],
+    answer: 'B. Kinh tế mạnh → quốc phòng mạnh',
+  },
+  {
+    question: 'Kinh tế nông nghiệp thuần túy:',
+    options: [
+      'A. Phát triển nhanh',
+      'B. Năng suất cao',
+      'C. Năng suất thấp',
+      'D. Hiện đại',
+    ],
+    answer: 'C. Năng suất thấp',
+  },
+  {
+    question: 'CNH giúp nâng cao vị thế quốc tế vì:',
+    options: [
+      'A. Tăng dân số',
+      'B. Tăng tiêu dùng',
+      'C. Tăng sức mạnh kinh tế',
+      'D. Tăng nhập khẩu',
+    ],
+    answer: 'C. Tăng sức mạnh kinh tế',
+  },
+  {
+    question: 'CNH giải quyết việc làm bằng cách:',
+    options: [
+      'A. Giảm lao động',
+      'B. Tạo ngành nghề mới',
+      'C. Đóng cửa kinh tế',
+      'D. Giảm sản xuất',
+    ],
+    answer: 'B. Tạo ngành nghề mới',
+  },
+  {
+    question: 'Nước chậm CNH dễ:',
+    options: [
+      'A. Tự chủ hơn',
+      'B. Phụ thuộc',
+      'C. Giàu nhanh',
+      'D. Không ảnh hưởng',
+    ],
+    answer: 'B. Phụ thuộc',
+  },
+  {
+    question: 'Chỉ CNH mà không HĐH sẽ:',
+    options: [
+      'A. Phát triển nhanh',
+      'B. Lạc hậu',
+      'C. Hiện đại',
+      'D. Ổn định',
+    ],
+    answer: 'B. Lạc hậu',
+  },
+  {
+    question: 'Lực lượng sản xuất quan trọng vì:',
+    options: [
+      'A. Không ảnh hưởng',
+      'B. Quyết định năng suất',
+      'C. Chỉ lý thuyết',
+      'D. Không liên quan',
+    ],
+    answer: 'B. Quyết định năng suất',
+  },
+  {
+    question: 'Nhân lực chất lượng cao giúp:',
+    options: [
+      'A. Giảm sản xuất',
+      'B. Tiếp thu công nghệ',
+      'C. Giảm công nghệ',
+      'D. Không ảnh hưởng',
+    ],
+    answer: 'B. Tiếp thu công nghệ',
+  },
+  {
+    question: 'Chuyển dịch cơ cấu kinh tế là:',
+    options: [
+      'A. Tùy chọn',
+      'B. Tất yếu',
+      'C. Không cần',
+      'D. Sai hướng',
+    ],
+    answer: 'B. Tất yếu',
+  },
+  {
+    question: 'Nông nghiệp chiếm tỷ trọng lớn sẽ:',
+    options: [
+      'A. Giàu nhanh',
+      'B. Trì trệ',
+      'C. Hiện đại',
+      'D. Không đổi',
+    ],
+    answer: 'B. Trì trệ',
+  },
+  {
+    question: 'Thể chế kinh tế cần hoàn thiện để:',
+    options: [
+      'A. Tăng rủi ro',
+      'B. Ổn định và phát triển',
+      'C. Giảm cạnh tranh',
+      'D. Đóng cửa',
+    ],
+    answer: 'B. Ổn định và phát triển',
+  },
+  {
+    question: 'Công nghiệp và dịch vụ:',
+    options: [
+      'A. Độc lập',
+      'B. Đối lập',
+      'C. Hỗ trợ nhau',
+      'D. Không liên quan',
+    ],
+    answer: 'C. Hỗ trợ nhau',
+  },
+  {
+    question: 'Công nghệ số giúp:',
+    options: [
+      'A. Làm chậm phát triển',
+      'B. Tăng tốc chuyển dịch',
+      'C. Không ảnh hưởng',
+      'D. Giảm hiệu quả',
+    ],
+    answer: 'B. Tăng tốc chuyển dịch',
+  },
+  {
+    question: 'Không cải cách quản lý sẽ:',
+    options: [
+      'A. Thành công',
+      'B. Thất bại',
+      'C. Không ảnh hưởng',
+      'D. Tăng trưởng nhanh',
+    ],
+    answer: 'B. Thất bại',
+  },
+  {
+    question: 'Hội nhập là xu thế vì:',
+    options: [
+      'A. Ý thích',
+      'B. Toàn cầu hóa',
+      'C. Dân số',
+      'D. Khí hậu',
+    ],
+    answer: 'B. Toàn cầu hóa',
+  },
+  {
+    question: 'Lợi ích hội nhập:',
+    options: [
+      'A. Đóng cửa',
+      'B. Mở rộng thị trường',
+      'C. Giảm cạnh tranh',
+      'D. Giảm phát triển',
+    ],
+    answer: 'B. Mở rộng thị trường',
+  },
+  {
+    question: 'Hội nhập là cơ hội & thách thức vì:',
+    options: [
+      'A. Không có rủi ro',
+      'B. Có cạnh tranh cao',
+      'C. Không thay đổi',
+      'D. Chỉ có lợi',
+    ],
+    answer: 'B. Có cạnh tranh cao',
+  },
+  {
+    question: 'Đóng cửa kinh tế sẽ:',
+    options: [
+      'A. Phát triển nhanh',
+      'B. Bị cô lập',
+      'C. Hiện đại hóa',
+      'D. Tăng xuất khẩu',
+    ],
+    answer: 'B. Bị cô lập',
   },
 ];
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function shuffleArray(input) {
+  const list = [...input];
+  for (let i = list.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const temp = list[i];
+    list[i] = list[j];
+    list[j] = temp;
+  }
+  return list;
+}
 
 function buildCells() {
   return TRACK_ROWS.flat().map((value) => ({
@@ -71,15 +367,18 @@ function GameBoard() {
   const [isRolling, setIsRolling] = useState(false);
   const [hasRolled, setHasRolled] = useState(false);
   const [winner, setWinner] = useState('');
-  const [status, setStatus] = useState('CURRENT TURN: TURN 1 (UK Horse)');
+  const [status, setStatus] = useState('LƯỢT HIỆN TẠI: VÒNG 1 (Ngựa Anh)');
+  const [answerState, setAnswerState] = useState('neutral');
   const [trivia, setTrivia] = useState(null);
+  const [questionDeck, setQuestionDeck] = useState(() => shuffleArray(TRIVIA));
+  const [keepTurnAfterTrivia, setKeepTurnAfterTrivia] = useState(false);
 
   const active = players[currentPlayer];
 
-  const stepMove = async (playerIndex, delta, interval = 240) => {
+  const stepMove = async (playerIndex, delta, startPosition, interval = 240) => {
     const direction = Math.sign(delta);
     const steps = Math.abs(delta);
-    let finalPosition = players[playerIndex].position;
+    let finalPosition = startPosition;
 
     for (let step = 0; step < steps; step += 1) {
       await delay(interval);
@@ -107,40 +406,59 @@ function GameBoard() {
   };
 
   const openTrivia = (cellId) => {
-    const random = TRIVIA[Math.floor(Math.random() * TRIVIA.length)];
-    setTrivia({ ...random, cellId });
+    let sourceDeck = questionDeck;
+    if (sourceDeck.length === 0) {
+      sourceDeck = shuffleArray(TRIVIA);
+    }
+
+    const [randomQuestion, ...restDeck] = sourceDeck;
+    if (!randomQuestion) {
+      return;
+    }
+
+    setQuestionDeck(restDeck);
+    setTrivia({ ...randomQuestion, cellId });
   };
 
   const applyCellEffect = async (playerIndex, landedCellId) => {
     const type = SPECIALS[landedCellId];
 
     if (!type) {
-      setStatus(`Landed on cell ${landedCellId}. Answer trivia to continue.`);
+      setKeepTurnAfterTrivia(false);
+      setAnswerState('neutral');
+      setStatus(`Đã vào ô ${landedCellId}. Hãy trả lời câu hỏi để tiếp tục.`);
       openTrivia(landedCellId);
       return;
     }
 
     if (type === 'speed') {
-      setStatus('Lightning cell: speeding up +3 steps.');
-      const after = await stepMove(playerIndex, 3, 180);
+      setAnswerState('neutral');
+      setStatus('Ô tia sét: tăng tốc +3 bước.');
+      const after = await stepMove(playerIndex, 3, landedCellId, 180);
       if (after >= TRACK_LENGTH) {
         setWinner(players[playerIndex].name);
-        setStatus(`${players[playerIndex].name} wins at VỀ ĐÍCH.`);
+        setStatus(`${players[playerIndex].name} đã về đích và chiến thắng.`);
         return;
       }
-      nextTurn();
+      setKeepTurnAfterTrivia(false);
+      openTrivia(after);
       return;
     }
 
     if (type === 'lag') {
-      setStatus('Exclamation cell: moving back -2 steps.');
-      await stepMove(playerIndex, -2, 180);
-      nextTurn();
+      setAnswerState('neutral');
+      setStatus('Ô chấm than: lùi lại -2 bước.');
+      const after = await stepMove(playerIndex, -2, landedCellId, 180);
+      setKeepTurnAfterTrivia(false);
+      openTrivia(after);
       return;
     }
 
     if (type === 'swap') {
-      setStatus('Circular arrows: swapping with the leading opponent.');
+      setAnswerState('neutral');
+      setStatus('Ô đổi chỗ: hoán đổi vị trí với người đang dẫn đầu.');
+      let afterSwapPosition = landedCellId;
+
       setPlayers((prev) => {
         const next = prev.map((player) => ({ ...player }));
         const me = next[playerIndex];
@@ -157,15 +475,19 @@ function GameBoard() {
           next[leader.idx].position = temp;
         }
 
+        afterSwapPosition = me.position;
+
         return next;
       });
       await delay(280);
-      nextTurn();
+      setKeepTurnAfterTrivia(false);
+      openTrivia(afterSwapPosition);
       return;
     }
 
     if (type === 'steal') {
-      setStatus('Crossed swords: +2 for you, -2 for nearest opponent.');
+      setAnswerState('neutral');
+      setStatus('Ô đấu kiếm: bạn +2 bước, đối thủ gần nhất -2 bước.');
       let victimIndex = -1;
 
       setPlayers((prev) => {
@@ -184,7 +506,7 @@ function GameBoard() {
         return next;
       });
 
-      await stepMove(playerIndex, 2, 180);
+      const after = await stepMove(playerIndex, 2, landedCellId, 180);
 
       if (victimIndex >= 0) {
         setPlayers((prev) => {
@@ -194,13 +516,16 @@ function GameBoard() {
         });
       }
 
-      nextTurn();
+      setKeepTurnAfterTrivia(false);
+      openTrivia(after);
       return;
     }
 
     if (type === 'gift') {
-      setStatus('Gift cell: lucky re-roll activated. Roll again now.');
-      setHasRolled(false);
+      setAnswerState('neutral');
+      setStatus('Ô quà tặng: nhận lượt đổ lại ngay lập tức.');
+      setKeepTurnAfterTrivia(true);
+      openTrivia(landedCellId);
       return;
     }
   };
@@ -215,17 +540,18 @@ function GameBoard() {
 
     const roll = Math.floor(Math.random() * 6) + 1;
     setDiceValue(roll);
-    setStatus(`${players[currentPlayer].name} rolled ${roll}. Moving...`);
+    setAnswerState('neutral');
+    setStatus(`${players[currentPlayer].name} đổ được ${roll}. Đang di chuyển...`);
 
     const currentPosition = players[currentPlayer].position;
     const allowed = Math.max(0, Math.min(roll, TRACK_LENGTH - currentPosition));
-    const landed = await stepMove(currentPlayer, allowed, 220);
+    const landed = await stepMove(currentPlayer, allowed, currentPosition, 220);
 
     setIsRolling(false);
 
     if (landed >= TRACK_LENGTH) {
       setWinner(players[currentPlayer].name);
-      setStatus(`${players[currentPlayer].name} wins at VỀ ĐÍCH.`);
+      setStatus(`${players[currentPlayer].name} đã về đích và chiến thắng.`);
       return;
     }
 
@@ -239,9 +565,11 @@ function GameBoard() {
 
     const correct = selected === trivia.answer;
     if (correct) {
-      setStatus('Correct answer. Turn complete.');
+      setAnswerState('correct');
+      setStatus('Trả lời đúng. Hoàn thành lượt chơi.');
     } else {
-      setStatus('Incorrect answer. Moving back 1 step.');
+      setAnswerState('wrong');
+      setStatus('Trả lời sai. Lùi lại 1 bước.');
       setPlayers((prev) => {
         const next = prev.map((player) => ({ ...player }));
         next[currentPlayer].position = Math.max(1, next[currentPlayer].position - 1);
@@ -250,6 +578,13 @@ function GameBoard() {
     }
 
     setTrivia(null);
+    if (keepTurnAfterTrivia) {
+      setKeepTurnAfterTrivia(false);
+      setHasRolled(false);
+      setStatus(correct ? 'Trả lời đúng. Bạn được đổ lại ngay.' : 'Trả lời sai, nhưng vẫn được đổ lại theo ô quà tặng.');
+      return;
+    }
+
     nextTurn();
   };
 
@@ -261,8 +596,11 @@ function GameBoard() {
     setIsRolling(false);
     setHasRolled(false);
     setWinner('');
-    setStatus('CURRENT TURN: TURN 1 (UK Horse)');
+    setStatus('LƯỢT HIỆN TẠI: VÒNG 1 (Ngựa Anh)');
+    setAnswerState('neutral');
     setTrivia(null);
+    setQuestionDeck(shuffleArray(TRIVIA));
+    setKeepTurnAfterTrivia(false);
   };
 
   return (
@@ -270,25 +608,25 @@ function GameBoard() {
       <header className="browser-bar">
         <div className="tabs-row">
           <span className="tab active">CUỘC ĐUA CÔNG NGHIỆP HÓA</span>
-          <span className="tab">Trivia</span>
-          <span className="tab">Session</span>
+          <span className="tab">Câu hỏi</span>
+          <span className="tab">Phiên chơi</span>
         </div>
-        <nav className="top-nav" aria-label="Top navigation">
-          <a href="#">HOME</a>
-          <a href="#">RULES</a>
-          <a href="#">LEADERBOARD</a>
+        <nav className="top-nav" aria-label="Thanh điều hướng">
+          <a href="#">TRANG CHỦ</a>
+          <a href="#">LUẬT CHƠI</a>
+          <a href="#">BẢNG XẾP HẠNG</a>
         </nav>
       </header>
 
       <section className="board-wrap">
         <div className="ribbon-title">
           <h1>CUỘC ĐUA CÔNG NGHIỆP HÓA</h1>
-          <p>THE INDUSTRIALIZATION RACE</p>
+          <p>ĐƯỜNG ĐUA CÔNG NGHIỆP HÓA</p>
         </div>
 
         <div className="board-controls">
           <p className="turn-label">
-            CURRENT TURN: TURN {round} ({active.name})
+            LƯỢT HIỆN TẠI: VÒNG {round} ({active.name})
           </p>
           <motion.button
             className={`roll-btn ${!hasRolled && !isRolling && !trivia && !winner ? 'pulse' : ''}`}
@@ -298,10 +636,10 @@ function GameBoard() {
             animate={!hasRolled && !isRolling && !trivia && !winner ? { scale: [1, 1.05, 1] } : { scale: 1 }}
             transition={{ duration: 1.2, repeat: !hasRolled && !isRolling && !trivia && !winner ? Infinity : 0 }}
           >
-            {isRolling ? 'ROLLING...' : 'ROLL DICE'}
+            {isRolling ? 'ĐANG ĐỔ...' : 'ĐỔ XÚC XẮC'}
           </motion.button>
           <motion.button className="reset-btn" onClick={resetGame} whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }}>
-            RESET
+            CHƠI LẠI
           </motion.button>
         </div>
 
@@ -324,18 +662,23 @@ function GameBoard() {
               <div className="face bottom">{diceValue}</div>
             </motion.div>
           </div>
-          <motion.p className="status-text" key={winner ? `winner-${winner}` : status} initial={{ opacity: 0.3 }} animate={{ opacity: 1 }}>
-            {winner ? `Winner: ${winner}` : status}
+          <motion.p
+            className={`status-text ${answerState === 'correct' ? 'status-correct' : ''} ${answerState === 'wrong' ? 'status-wrong' : ''}`}
+            key={winner ? `winner-${winner}` : status}
+            initial={{ opacity: 0.3 }}
+            animate={{ opacity: 1 }}
+          >
+            {winner ? `Người chiến thắng: ${winner}` : status}
           </motion.p>
         </div>
 
         <LayoutGroup>
-          <div className="path-board" role="list" aria-label="Winding board path">
+          <div className="path-board" role="list" aria-label="Đường đua uốn lượn">
             <div className="s-track row-bottom" />
             <div className="s-track row-mid" />
             <div className="s-track row-top" />
 
-            <div className="path-sign start">START</div>
+            <div className="path-sign start">BẮT ĐẦU</div>
             <div className="path-sign finish">VỀ ĐÍCH</div>
 
             {cells.map((cell) => {
@@ -359,7 +702,9 @@ function GameBoard() {
                         className="piece"
                         style={{
                           borderColor: player.color,
-                          transform: `translate(${index * 10}px, ${-index * 8}px)`,
+                          left: `${index * 10}px`,
+                          bottom: `${-index * 8}px`,
+                          zIndex: index + 1,
                         }}
                         title={player.name}
                         transition={{ type: 'spring', stiffness: 350, damping: 28 }}
@@ -385,7 +730,7 @@ function GameBoard() {
               exit={{ opacity: 0, y: 18, scale: 0.96 }}
               transition={{ duration: 0.25 }}
             >
-              <h2>Trivia Cell {trivia.cellId}</h2>
+              <h2>Câu hỏi tại ô {trivia.cellId}</h2>
               <p>{trivia.question}</p>
               <div className="option-list">
                 {trivia.options.map((option) => (

@@ -244,6 +244,19 @@
   font-family: 'Libre Baskerville', serif;
   font-size: 14px;
   padding: 10px;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.status-text.status-correct {
+  background: rgba(225, 248, 233, 0.95);
+  border-color: rgba(44, 150, 78, 0.65);
+  color: #166534;
+}
+
+.status-text.status-wrong {
+  background: rgba(255, 229, 229, 0.95);
+  border-color: rgba(200, 52, 52, 0.65);
+  color: #991b1b;
 }
 
 .path-board {
@@ -346,10 +359,12 @@
 
 .piece-stack {
   position: absolute;
-  bottom: -8px;
+  bottom: -10px;
   left: 50%;
   transform: translateX(-50%);
   pointer-events: none;
+  width: 56px;
+  height: 34px;
 }
 
 .piece {
