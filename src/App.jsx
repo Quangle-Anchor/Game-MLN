@@ -336,6 +336,126 @@ const TRIVIA = [
     ],
     answer: 'B. Bị cô lập',
   },
+  {
+    question: 'Một quốc gia thu hút nhiều FDI nhưng chủ yếu làm gia công, lắp ráp. Điều này dẫn đến hệ quả nào lớn nhất?',
+    options: [
+      'A. Tăng nhanh năng suất lao động',
+      'B. Tăng giá trị gia tăng nội địa',
+      'C. Phụ thuộc vào công nghệ nước ngoài',
+      'D. Tự chủ hoàn toàn về kinh tế',
+    ],
+    answer: 'C. Phụ thuộc vào công nghệ nước ngoài',
+  },
+  {
+    question: 'Một quốc gia giàu tài nguyên nhưng không đầu tư vào giáo dục và công nghệ sẽ dễ rơi vào tình trạng nào?',
+    options: [
+      'A. Phát triển bền vững',
+      'B. Lời nguyền tài nguyên',
+      'C. Kinh tế tri thức',
+      'D. Công nghiệp hóa nhanh',
+    ],
+    answer: 'B. Lời nguyền tài nguyên',
+  },
+  {
+    question: 'Trong bối cảnh toàn cầu hóa, điều gì là yếu tố quyết định năng lực cạnh tranh quốc gia?',
+    options: [
+      'A. Diện tích lãnh thổ',
+      'B. Dân số đông',
+      'C. Trình độ khoa học - công nghệ',
+      'D. Tài nguyên thiên nhiên',
+    ],
+    answer: 'C. Trình độ khoa học - công nghệ',
+  },
+  {
+    question: 'Một quốc gia tập trung phát triển công nghiệp nhưng không cải cách quản lý kinh tế sẽ dẫn đến:',
+    options: [
+      'A. Hiệu quả cao',
+      'B. Tăng trưởng ổn định',
+      'C. Kém hiệu quả, trì trệ',
+      'D. Phát triển bền vững',
+    ],
+    answer: 'C. Kém hiệu quả, trì trệ',
+  },
+  {
+    question: 'Việc chuyển dịch từ nông nghiệp sang công nghiệp và dịch vụ nhằm mục tiêu chính là:',
+    options: [
+      'A. Giảm dân số',
+      'B. Tăng năng suất lao động',
+      'C. Tăng diện tích đất',
+      'D. Giảm công nghệ',
+    ],
+    answer: 'B. Tăng năng suất lao động',
+  },
+  {
+    question: 'Nếu một quốc gia không tham gia hội nhập kinh tế quốc tế, điều gì dễ xảy ra nhất?',
+    options: [
+      'A. Phát triển nhanh hơn',
+      'B. Bị cô lập và tụt hậu',
+      'C. Tăng xuất khẩu',
+      'D. Tăng đầu tư nước ngoài',
+    ],
+    answer: 'B. Bị cô lập và tụt hậu',
+  },
+  {
+    question: 'Một quốc gia đầu tư mạnh vào giáo dục STEM và công nghệ số đang hướng tới mô hình nào?',
+    options: [
+      'A. Kinh tế nông nghiệp',
+      'B. Kinh tế công nghiệp truyền thống',
+      'C. Kinh tế tri thức',
+      'D. Kinh tế đóng',
+    ],
+    answer: 'C. Kinh tế tri thức',
+  },
+  {
+    question: 'Tại sao chuyển đổi số lại giúp rút ngắn quá trình CNH-HĐH?',
+    options: [
+      'A. Vì giảm lao động',
+      'B. Vì tăng chi phí',
+      'C. Vì tăng tốc đổi mới và năng suất',
+      'D. Vì giảm công nghệ',
+    ],
+    answer: 'C. Vì tăng tốc đổi mới và năng suất',
+  },
+  {
+    question: 'Một quốc gia có lực lượng lao động đông nhưng thiếu kỹ năng sẽ gặp vấn đề gì?',
+    options: [
+      'A. Tăng năng suất',
+      'B. Thu hút công nghệ cao',
+      'C. Năng suất thấp',
+      'D. Tăng cạnh tranh',
+    ],
+    answer: 'C. Năng suất thấp',
+  },
+  {
+    question: 'Khi hội nhập sâu, doanh nghiệp trong nước phải đối mặt với:',
+    options: [
+      'A. Ít cạnh tranh hơn',
+      'B. Không thay đổi',
+      'C. Áp lực cạnh tranh cao',
+      'D. Giảm đổi mới',
+    ],
+    answer: 'C. Áp lực cạnh tranh cao',
+  },
+  {
+    question: 'Một quốc gia phát triển công nghệ nhưng bỏ qua yếu tố con người sẽ:',
+    options: [
+      'A. Thành công bền vững',
+      'B. Phát triển không bền vững',
+      'C. Tăng năng suất ngay',
+      'D. Không ảnh hưởng',
+    ],
+    answer: 'B. Phát triển không bền vững',
+  },
+  {
+    question: 'Vai trò của thể chế kinh tế trong CNH-HĐH là:',
+    options: [
+      'A. Không quan trọng',
+      'B. Tạo môi trường phát triển',
+      'C. Chỉ hỗ trợ nhỏ',
+      'D. Làm chậm phát triển',
+    ],
+    answer: 'B. Tạo môi trường phát triển',
+  },
 ];
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -417,7 +537,7 @@ function GameBoard() {
     }
 
     setQuestionDeck(restDeck);
-    setTrivia({ ...randomQuestion, cellId });
+    setTrivia({ ...randomQuestion, cellId, options: shuffleArray(randomQuestion.options) });
   };
 
   const applyCellEffect = async (playerIndex, landedCellId) => {
